@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- viewport-fit=cover lets the app draw edge-to-edge on phones with a notch -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Singing CRM</title>
+    <meta name="description" content="Booking & finance CRM for Moshe Bell Music" />
+    <meta name="theme-color" content="#1a2744" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <!-- PWA manifest: this is what makes Android offer "Install app" with a real icon -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- iPhone/iPad home-screen support: icon + full-screen standalone mode -->
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Singing CRM" />
+
+    <link rel="icon" type="image/png" href="/icon-192.png" />
+    <style>
+      html, body, #root { margin: 0; padding: 0; height: 100%; }
+      body { background: #1a2744; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      // Register the service worker — required (along with the manifest) for the
+      // browser to treat this as an installable app rather than a plain webpage.
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("/sw.js").catch(() => {});
+        });
+      }
+    </script>
+  </body>
+</html>
